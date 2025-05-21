@@ -2,6 +2,7 @@ package nz.ac.auckland.se281.engine;
 
 import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.cli.MessageCli;
+import nz.ac.auckland.se281.cli.Utils;
 
 public class Game {
   public static String AI_NAME = "HAL-9000";
@@ -26,6 +27,7 @@ public class Game {
 
     // Prompt for colours
     MessageCli.ASK_HUMAN_INPUT.printMessage();
+    String input = Utils.scanner.nextLine();
   }
 
   public void showStats() {}
