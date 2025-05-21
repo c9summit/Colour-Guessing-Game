@@ -6,6 +6,7 @@ import nz.ac.auckland.se281.cli.MessageCli;
 public class Game {
   public static String AI_NAME = "HAL-9000";
   private int numRounds;
+  int roundNum = 1;
 
   public Game() {}
 
@@ -19,9 +20,12 @@ public class Game {
 
   public void play() {
     // Track rounds of game
-    int roundNum = 1;
     MessageCli.START_ROUND.printMessage(roundNum, numRounds);
     roundNum++;
+    // Add limit to roundNum
+
+    // Prompt for colours
+    MessageCli.ASK_HUMAN_INPUT.printMessage();
   }
 
   public void showStats() {}
