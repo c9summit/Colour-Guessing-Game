@@ -26,35 +26,43 @@ public class Game {
     MessageCli.START_ROUND.printMessage(roundNum, numRounds);
     // Add limit to roundNum
 
-    // Prompt for colours
-    MessageCli.ASK_HUMAN_INPUT.printMessage();
-    String input = Utils.scanner.nextLine();
+    while (true) {
+      // Prompt for colours
+      MessageCli.ASK_HUMAN_INPUT.printMessage();
+      String input = Utils.scanner.nextLine();
 
-    // Check if valid input
-    String[] inputColours = input.split(" ");
+      // Check if valid input
+      String[] inputColours = input.split(" ");
+      boolean valid = false;
 
-    if ((Colour.fromInput(inputColours[0]) == null)
-        || (Colour.fromInput(inputColours[1]) == null)
-        || (inputColours.length > 2)) {
-      MessageCli.INVALID_HUMAN_INPUT.printMessage();
-    } else {
-      // Confirm action of player
-      Colour colourTemp1 = Colour.fromInput(inputColours[0]);
-      String colour1 = colourTemp1.name();
-
-      Colour colourTemp2 = Colour.fromInput(inputColours[1]);
-      String colour2 = colourTemp2.name();
-      MessageCli.PRINT_INFO_MOVE.printMessage(playerName, colour1, colour2);
-
-      // Check if power colour round
-      if ((roundNum) % 3 == 0) {
-        // Select power colour
-        Colour powerColourTemp = Colour.getRandomColourForPowerColour();
-        String powerColour = powerColourTemp.name();
-        MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
+      if ((Colour.fromInput(inputColours[0]) == null)
+          || (Colour.fromInput(inputColours[1]) == null)
+          || (inputColours.length > 2)) {
+        MessageCli.INVALID_HUMAN_INPUT.printMessage();
+      } else {
+        valid = true;
       }
-      // increment round number
-      roundNum++;
+
+      if (valid) {
+        // Confirm action of player
+        Colour colourTemp1 = Colour.fromInput(inputColours[0]);
+        String colour1 = colourTemp1.name();
+
+        Colour colourTemp2 = Colour.fromInput(inputColours[1]);
+        String colour2 = colourTemp2.name();
+        MessageCli.PRINT_INFO_MOVE.printMessage(playerName, colour1, colour2);
+
+        // Check if power colour round
+        if ((roundNum) % 3 == 0) {
+          // Select power colour
+          Colour powerColourTemp = Colour.getRandomColourForPowerColour();
+          String powerColour = powerColourTemp.name();
+          MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
+        }
+        // increment round number
+        roundNum++;
+        break;
+      }
     }
   }
 
