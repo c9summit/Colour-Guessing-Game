@@ -47,6 +47,14 @@ public class Game {
     Colour colourTemp2 = Colour.fromInput(inputColours[1]);
     String colour2 = colourTemp2.name();
     MessageCli.PRINT_INFO_MOVE.printMessage(playerName, colour1, colour2);
+
+    // Check if power colour round
+    if ((roundNum - 1) % 3 == 0) {
+      // Select power colour
+      Colour powerColourTemp = Colour.getRandomColourForPowerColour();
+      String powerColour = powerColourTemp.name();
+      MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
+    }
   }
 
   public void showStats() {}
