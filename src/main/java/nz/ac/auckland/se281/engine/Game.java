@@ -24,7 +24,6 @@ public class Game {
   public void play() {
     // Track rounds of game
     MessageCli.START_ROUND.printMessage(roundNum, numRounds);
-    roundNum++;
     // Add limit to roundNum
 
     // Prompt for colours
@@ -49,12 +48,14 @@ public class Game {
     MessageCli.PRINT_INFO_MOVE.printMessage(playerName, colour1, colour2);
 
     // Check if power colour round
-    if ((roundNum - 1) % 3 == 0) {
+    if ((roundNum) % 3 == 0) {
       // Select power colour
       Colour powerColourTemp = Colour.getRandomColourForPowerColour();
       String powerColour = powerColourTemp.name();
       MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
     }
+    // increment round number
+    roundNum++;
   }
 
   public void showStats() {}
