@@ -34,28 +34,28 @@ public class Game {
     String[] inputColours = input.split(" ");
 
     if ((Colour.fromInput(inputColours[0]) == null)
-        || (Colour.fromInput(inputColours[1]) == null)) {
+        || (Colour.fromInput(inputColours[1]) == null)
+        || (inputColours.length > 2)) {
       MessageCli.INVALID_HUMAN_INPUT.printMessage();
-      return;
+    } else {
+      // Confirm action of player
+      Colour colourTemp1 = Colour.fromInput(inputColours[0]);
+      String colour1 = colourTemp1.name();
+
+      Colour colourTemp2 = Colour.fromInput(inputColours[1]);
+      String colour2 = colourTemp2.name();
+      MessageCli.PRINT_INFO_MOVE.printMessage(playerName, colour1, colour2);
+
+      // Check if power colour round
+      if ((roundNum) % 3 == 0) {
+        // Select power colour
+        Colour powerColourTemp = Colour.getRandomColourForPowerColour();
+        String powerColour = powerColourTemp.name();
+        MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
+      }
+      // increment round number
+      roundNum++;
     }
-
-    // Confirm action of player
-    Colour colourTemp1 = Colour.fromInput(inputColours[0]);
-    String colour1 = colourTemp1.name();
-
-    Colour colourTemp2 = Colour.fromInput(inputColours[1]);
-    String colour2 = colourTemp2.name();
-    MessageCli.PRINT_INFO_MOVE.printMessage(playerName, colour1, colour2);
-
-    // Check if power colour round
-    if ((roundNum) % 3 == 0) {
-      // Select power colour
-      Colour powerColourTemp = Colour.getRandomColourForPowerColour();
-      String powerColour = powerColourTemp.name();
-      MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
-    }
-    // increment round number
-    roundNum++;
   }
 
   public void showStats() {}
