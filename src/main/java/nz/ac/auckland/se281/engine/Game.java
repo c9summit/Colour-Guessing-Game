@@ -8,7 +8,8 @@ import nz.ac.auckland.se281.model.Colour;
 public class Game {
   public static String AI_NAME = "HAL-9000";
   private int numRounds;
-  int roundNum = 1;
+  private String playerName;
+  private int roundNum = 1;
 
   public Game() {}
 
@@ -16,7 +17,7 @@ public class Game {
     // Set number of rounds
     this.numRounds = numRounds;
     // Print welcome message
-    String playerName = options[0];
+    this.playerName = options[0];
     MessageCli.WELCOME_PLAYER.printMessage(playerName);
   }
 
@@ -31,9 +32,21 @@ public class Game {
     String input = Utils.scanner.nextLine();
 
     // Check if valid input
-    if (Colour.fromInput(input) == null) {
+    String[] inputColours = input.split(" ");
+
+    if ((Colour.fromInput(inputColours[0]) == null)
+        || (Colour.fromInput(inputColours[1]) == null)) {
       MessageCli.INVALID_HUMAN_INPUT.printMessage();
+      return;
     }
+
+    // Confirm action of player
+    Colour colourTemp1 = Colour.fromInput(inputColours[0]);
+    String colour1 = colourTemp1.name();
+
+    Colour colourTemp2 = Colour.fromInput(inputColours[1]);
+    String colour2 = colourTemp2.name();
+    MessageCli.PRINT_INFO_MOVE.printMessage(playerName, colour1, colour2);
   }
 
   public void showStats() {}
