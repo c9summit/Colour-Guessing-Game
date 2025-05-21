@@ -35,9 +35,9 @@ public class Game {
       String[] inputColours = input.split(" ");
       boolean valid = false;
 
-      if ((Colour.fromInput(inputColours[0]) == null)
-          || (Colour.fromInput(inputColours[1]) == null)
-          || (inputColours.length > 2)) {
+      if ((inputColours.length != 2)
+          || (Colour.fromInput(inputColours[0]) == null)
+          || (Colour.fromInput(inputColours[1]) == null)) {
         MessageCli.INVALID_HUMAN_INPUT.printMessage();
       } else {
         valid = true;
