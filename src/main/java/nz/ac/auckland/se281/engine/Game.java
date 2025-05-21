@@ -5,15 +5,24 @@ import nz.ac.auckland.se281.cli.MessageCli;
 
 public class Game {
   public static String AI_NAME = "HAL-9000";
+  private int numRounds;
 
   public Game() {}
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
+    // Set number of rounds
+    this.numRounds = numRounds;
+    // Print welcome message
     String playerName = options[0];
     MessageCli.WELCOME_PLAYER.printMessage(playerName);
   }
 
-  public void play() {}
+  public void play() {
+    // Track rounds of game
+    int roundNum = 1;
+    MessageCli.START_ROUND.printMessage(roundNum, numRounds);
+    roundNum++;
+  }
 
   public void showStats() {}
 }
