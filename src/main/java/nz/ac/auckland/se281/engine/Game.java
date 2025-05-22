@@ -12,8 +12,6 @@ public class Game {
   private int roundNum = 1;
   private String difficulty;
 
-  EasyDifficulty easy = new EasyDifficulty();
-
   public Game() {}
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
@@ -48,11 +46,10 @@ public class Game {
       }
 
       if (valid) {
-
-        // Pick AI colour and print if easy difficulity
-        if (difficulty.toLowerCase().equals("easy")) {
-          easy.printInfo();
-        }
+        // Use AI factory to pick create ai based on difficulty
+        AiStrategy aiStrategy = AiFactory.createAi(difficulty);
+        aiStrategy.printInfo();
+        String aiColours = aiStrategy.getAiColours();
 
         // Confirm action of player
         Colour colourTemp1 = Colour.fromInput(inputColours[0]);
@@ -72,7 +69,6 @@ public class Game {
         }
 
         // Get scores from round
-        String aiColours = easy.aiColours();
         String[] aiColoursTemp = aiColours.split(" ");
         String aiColour = aiColoursTemp[0];
         String aiColourGuess = aiColoursTemp[1];

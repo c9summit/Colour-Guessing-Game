@@ -1,8 +1,11 @@
 package nz.ac.auckland.se281.engine;
 
+import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.model.Colour;
 
-public class EasyDifficulty extends AiStrategy {
+public class EasyDifficulty implements AiStrategy {
+  String AiColour1;
+  String AiColourGuess;
 
   public void selectColour() {
     Colour AiColour1Temp = Colour.getRandomColourForAi();
@@ -17,7 +20,12 @@ public class EasyDifficulty extends AiStrategy {
     printAiMove();
   }
 
-  public String aiColours() {
-    return getAiColours();
+  public String getAiColours() {
+    String AiColours = AiColour1 + " " + AiColourGuess;
+    return AiColours;
+  }
+
+  public void printAiMove() {
+    MessageCli.PRINT_INFO_MOVE.printMessage("HAL-9000", AiColour1, AiColourGuess);
   }
 }
