@@ -1,5 +1,6 @@
 package nz.ac.auckland.se281.engine;
 
+import java.util.ArrayList;
 import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.cli.Utils;
@@ -13,6 +14,7 @@ public class Game {
   private String difficulty;
   private AiStrategy aiStrategy;
   private Colour userPastColour;
+  private ArrayList<Colour> userPastColours;
 
   public Game() {}
 
@@ -23,6 +25,7 @@ public class Game {
     this.playerName = options[0];
     this.difficulty = difficulty.name();
     this.aiStrategy = AiFactory.createAi(this.difficulty);
+    this.userPastColours = new ArrayList<>();
     MessageCli.WELCOME_PLAYER.printMessage(playerName);
   }
 
