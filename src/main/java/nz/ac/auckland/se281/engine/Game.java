@@ -72,7 +72,14 @@ public class Game {
           this.userPastColour = colourTemp1;
 
         } else if ((aiStrategy instanceof HardDifficulty)) {
-          // ((HardDifficulty) aiStrategy).setPastColour(colourTemp1);
+          if (roundNum < 3) {
+            aiStrategy.printInfo();
+            aiColours = aiStrategy.getAiColours();
+          } else if (roundNum == 3) {
+
+          } else {
+
+          }
         } else {
           aiStrategy.printInfo();
           aiColours = aiStrategy.getAiColours();
