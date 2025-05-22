@@ -18,6 +18,13 @@ public class HardDifficulty implements AiStrategy {
     this.strategy = new Random();
   }
 
+  public Boolean whatStrategy(String strategy) {
+    if (strategy.equals("AvoidLast")) {
+      return true;
+    }
+    return false;
+  }
+
   public void setPastColours(ArrayList<Colour> userPastColours) {
     this.userPastColours = userPastColours;
     ((LeastUsed) strategy).setUserPastColours(this.userPastColours);
