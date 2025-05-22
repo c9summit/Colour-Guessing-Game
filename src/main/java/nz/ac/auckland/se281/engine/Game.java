@@ -53,6 +53,10 @@ public class Game {
 
         // Confirm action of player
         Colour colourTemp1 = Colour.fromInput(inputColours[0]);
+        // Store last colour if difficulty not easy
+        if (!(aiStrategy instanceof EasyDifficulty)) {
+          ((MediumDifficulty) aiStrategy).setPastColour(colourTemp1);
+        }
         String colourPlayer = colourTemp1.name();
 
         Colour colourTemp2 = Colour.fromInput(inputColours[1]);

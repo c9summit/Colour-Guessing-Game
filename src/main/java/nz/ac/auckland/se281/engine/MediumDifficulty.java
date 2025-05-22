@@ -1,15 +1,35 @@
 package nz.ac.auckland.se281.engine;
 
 import nz.ac.auckland.se281.cli.MessageCli;
+import nz.ac.auckland.se281.model.Colour;
 
 // Utilises random and avoid last strategy
 
 public class MediumDifficulty implements AiStrategy {
-  String AiColour1;
-  String AiColourGuess;
+  private String AiColour1;
+  private String AiColourGuess;
+
+  private Strategies strategy;
+
+  public MediumDifficulty() {
+    this.strategy = new Random();
+  }
+
+  public void setPastColour(Colour userPastColour) {
+    if (strategy instanceof AvoidLast) {
+      ((AvoidLast) strategy).setUserPastColour(userPastColour);
+    }
+  }
+
+  public void setStrategy(Strategies strategy) {
+    this.strategy = strategy;
+  }
 
   public void printInfo() {
-    // selectColour();
+    String AiColoursTemp = strategy.selectColour();
+    String[] inputColours = AiColoursTemp.split(" ");
+    this.AiColour1 = inputColours[0];
+    this.AiColourGuess = inputColours[1];
     printAiMove();
   }
 
