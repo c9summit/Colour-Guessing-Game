@@ -8,6 +8,7 @@ import nz.ac.auckland.se281.model.Colour;
 public class MediumDifficulty implements AiStrategy {
   private String AiColour1;
   private String AiColourGuess;
+  private Colour userPastColour;
 
   private Strategies strategy;
 
@@ -16,8 +17,9 @@ public class MediumDifficulty implements AiStrategy {
   }
 
   public void setPastColour(Colour userPastColour) {
+    this.userPastColour = userPastColour;
     if (strategy instanceof AvoidLast) {
-      ((AvoidLast) strategy).setUserPastColour(userPastColour);
+      ((AvoidLast) strategy).setUserPastColour(this.userPastColour);
     }
   }
 
@@ -25,11 +27,15 @@ public class MediumDifficulty implements AiStrategy {
     this.strategy = strategy;
   }
 
-  public void printInfo() {
+  public void getColours() {
     String AiColoursTemp = strategy.selectColour();
     String[] inputColours = AiColoursTemp.split(" ");
     this.AiColour1 = inputColours[0];
     this.AiColourGuess = inputColours[1];
+  }
+
+  public void printInfo() {
+    getColours();
     printAiMove();
   }
 

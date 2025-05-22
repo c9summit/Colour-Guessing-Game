@@ -11,6 +11,8 @@ public class Game {
   private String playerName;
   private int roundNum = 1;
   private String difficulty;
+  private AiStrategy aiStrategy;
+  private Colour userPastColour;
 
   public Game() {}
 
@@ -20,6 +22,7 @@ public class Game {
     // Print welcome message
     this.playerName = options[0];
     this.difficulty = difficulty.name();
+    this.aiStrategy = AiFactory.createAi(this.difficulty);
     MessageCli.WELCOME_PLAYER.printMessage(playerName);
   }
 
@@ -47,18 +50,30 @@ public class Game {
 
       if (valid) {
         // Use AI factory to pick create ai based on difficulty
-        AiStrategy aiStrategy = AiFactory.createAi(difficulty);
-        aiStrategy.printInfo();
-        String aiColours = aiStrategy.getAiColours();
+        String aiColours = null;
 
         // Confirm action of player
         Colour colourTemp1 = Colour.fromInput(inputColours[0]);
-        // Store last colour if difficulty not easy
-        if (!(aiStrategy instanceof EasyDifficulty)) {
-          ((MediumDifficulty) aiStrategy).setPastColour(colourTemp1);
-        }
         String colourPlayer = colourTemp1.name();
 
+        // Depending on difficulty implement logic to change strategies
+        if ((aiStrategy instanceof MediumDifficulty)) {
+          if (roundNum != 1) {
+            ((MediumDifficulty) aiStrategy).setStrategy(new AvoidLast());
+            ((MediumDifficulty) aiStrategy).setPastColour(userPastColour);
+          }
+          aiStrategy.printInfo();
+          aiColours = aiStrategy.getAiColours();
+          this.userPastColour = colourTemp1;
+
+        } else if ((aiStrategy instanceof HardDifficulty)) {
+          // ((HardDifficulty) aiStrategy).setPastColour(colourTemp1);
+        } else {
+          aiStrategy.printInfo();
+          aiColours = aiStrategy.getAiColours();
+        }
+
+        // Pick user guess and print
         Colour colourTemp2 = Colour.fromInput(inputColours[1]);
         String colourPlayerGuess = colourTemp2.name();
         MessageCli.PRINT_INFO_MOVE.printMessage(playerName, colourPlayer, colourPlayerGuess);
