@@ -10,6 +10,7 @@ public class Game {
   private int numRounds;
   private String playerName;
   private int roundNum = 1;
+  private String difficulty;
 
   public Game() {}
 
@@ -18,6 +19,7 @@ public class Game {
     this.numRounds = numRounds;
     // Print welcome message
     this.playerName = options[0];
+    this.difficulty = difficulty.name();
     MessageCli.WELCOME_PLAYER.printMessage(playerName);
   }
 
@@ -44,6 +46,13 @@ public class Game {
       }
 
       if (valid) {
+
+        // Pick AI colour and print if easy difficulity
+        if (difficulty.toLowerCase().equals("easy")) {
+          EasyDifficulty easy = new EasyDifficulty();
+          easy.printInfo();
+        }
+
         // Confirm action of player
         Colour colourTemp1 = Colour.fromInput(inputColours[0]);
         String colour1 = colourTemp1.name();
