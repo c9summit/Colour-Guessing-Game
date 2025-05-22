@@ -1,24 +1,24 @@
 package nz.ac.auckland.se281.engine;
 
 import nz.ac.auckland.se281.cli.MessageCli;
-import nz.ac.auckland.se281.model.Colour;
 
 // Utilises random strategy
 
 public class EasyDifficulty implements AiStrategy {
-  String AiColour1;
-  String AiColourGuess;
+  private String AiColour1;
+  private String AiColourGuess;
 
-  public void selectColour() {
-    Colour AiColour1Temp = Colour.getRandomColourForAi();
-    this.AiColour1 = AiColour1Temp.name();
+  private Strategies randomStrategy;
 
-    Colour AiColourGuessTemp = Colour.getRandomColourForAi();
-    this.AiColourGuess = AiColourGuessTemp.name();
+  public EasyDifficulty() {
+    this.randomStrategy = new Random();
   }
 
   public void printInfo() {
-    selectColour();
+    String AiColoursTemp = randomStrategy.selectColour();
+    String[] inputColours = AiColoursTemp.split(" ");
+    this.AiColour1 = inputColours[0];
+    this.AiColourGuess = inputColours[1];
     printAiMove();
   }
 
