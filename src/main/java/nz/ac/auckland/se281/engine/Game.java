@@ -6,11 +6,13 @@ import nz.ac.auckland.se281.cli.Utils;
 import nz.ac.auckland.se281.model.Colour;
 
 public class Game {
-  public static String AI_NAME = "HAL-9000";
+  public static String aiName = "HAL-9000";
   private int numRounds;
   private String playerName;
   private int roundNum = 1;
   private String difficulty;
+
+  EasyDifficulty easy = new EasyDifficulty();
 
   public Game() {}
 
@@ -49,25 +51,50 @@ public class Game {
 
         // Pick AI colour and print if easy difficulity
         if (difficulty.toLowerCase().equals("easy")) {
-          EasyDifficulty easy = new EasyDifficulty();
           easy.printInfo();
         }
 
         // Confirm action of player
         Colour colourTemp1 = Colour.fromInput(inputColours[0]);
-        String colour1 = colourTemp1.name();
+        String colourPlayer = colourTemp1.name();
 
         Colour colourTemp2 = Colour.fromInput(inputColours[1]);
-        String colour2 = colourTemp2.name();
-        MessageCli.PRINT_INFO_MOVE.printMessage(playerName, colour1, colour2);
+        String colourPlayerGuess = colourTemp2.name();
+        MessageCli.PRINT_INFO_MOVE.printMessage(playerName, colourPlayer, colourPlayerGuess);
 
         // Check if power colour round
+        String powerColour = null;
         if ((roundNum) % 3 == 0) {
           // Select power colour
           Colour powerColourTemp = Colour.getRandomColourForPowerColour();
-          String powerColour = powerColourTemp.name();
+          powerColour = powerColourTemp.name();
           MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
         }
+
+        // Get scores from round
+        String aiColours = easy.aiColours();
+        String[] aiColoursTemp = aiColours.split(" ");
+        String aiColour = aiColoursTemp[0];
+        String aiColourGuess = aiColoursTemp[1];
+        int playerPoints = 0;
+        int aiPoints = 0;
+
+        if (colourPlayerGuess.equals(aiColour)) {
+          playerPoints = 1;
+          if (colourPlayerGuess.equals(powerColour)) {
+            playerPoints = playerPoints + 2;
+          }
+        } else if (aiColourGuess.equals(colourPlayer)) {
+          aiPoints = 1;
+          if (aiColourGuess.equals(powerColour)) {
+            aiPoints = aiPoints + 2;
+          }
+        }
+
+        // Print score
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(playerName, playerPoints);
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(aiName, aiPoints);
+
         // increment round number
         roundNum++;
         break;
