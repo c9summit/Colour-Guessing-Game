@@ -75,8 +75,14 @@ public class Game {
           if (roundNum < 3) {
             aiStrategy.printInfo();
             aiColours = aiStrategy.getAiColours();
+            userPastColours.add(colourTemp1);
           } else if (roundNum == 3) {
+            ((HardDifficulty) aiStrategy).setStrategy(new LeastUsed());
+            ((HardDifficulty) aiStrategy).setPastColours(userPastColours);
 
+            aiStrategy.printInfo();
+            aiColours = aiStrategy.getAiColours();
+            userPastColours.add(colourTemp1);
           } else {
 
           }

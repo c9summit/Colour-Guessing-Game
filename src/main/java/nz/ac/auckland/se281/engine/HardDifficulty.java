@@ -1,5 +1,6 @@
 package nz.ac.auckland.se281.engine;
 
+import java.util.ArrayList;
 import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.model.Colour;
 
@@ -9,11 +10,17 @@ public class HardDifficulty implements AiStrategy {
   private String AiColour1;
   private String AiColourGuess;
   private Colour userPastColour;
+  private ArrayList<Colour> userPastColours;
 
   private Strategies strategy;
 
   public HardDifficulty() {
     this.strategy = new Random();
+  }
+
+  public void setPastColours(ArrayList<Colour> userPastColours) {
+    this.userPastColours = userPastColours;
+    ((LeastUsed) strategy).setUserPastColours(this.userPastColours);
   }
 
   public void setPastColour(Colour userPastColour) {
