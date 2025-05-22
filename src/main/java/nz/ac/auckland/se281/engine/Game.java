@@ -101,6 +101,10 @@ public class Game {
               aiStrategy.printInfo();
               aiColours = aiStrategy.getAiColours();
               userPastColours.add(colourTemp1);
+            } else {
+              aiStrategy.printInfo();
+              aiColours = aiStrategy.getAiColours();
+              userPastColours.add(colourTemp1);
             }
           }
         } else {
