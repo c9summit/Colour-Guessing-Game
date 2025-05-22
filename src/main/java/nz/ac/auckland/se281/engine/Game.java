@@ -15,6 +15,7 @@ public class Game {
   private AiStrategy aiStrategy;
   private Colour userPastColour;
   private ArrayList<Colour> userPastColours;
+  private Boolean aiPoint = false;
 
   public Game() {}
 
@@ -129,6 +130,13 @@ public class Game {
         // Print score
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(playerName, playerPoints);
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(aiName, aiPoints);
+
+        // Alter aiPoint depending on if it scored or not
+        if (aiPoints != 0) {
+          aiPoint = true;
+        } else {
+          aiPoint = false;
+        }
 
         // increment round number
         roundNum++;
