@@ -84,7 +84,9 @@ public class Game {
           if (colourPlayerGuess.equals(powerColour)) {
             playerPoints = playerPoints + 2;
           }
-        } else if (aiColourGuess.equals(colourPlayer)) {
+        }
+
+        if (aiColourGuess.equals(colourPlayer)) {
           aiPoints = 1;
           if (aiColourGuess.equals(powerColour)) {
             aiPoints = aiPoints + 2;
