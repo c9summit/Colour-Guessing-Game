@@ -58,8 +58,10 @@ public class Game {
 
         // Depending on difficulty implement logic to change strategies
         if ((aiStrategy instanceof MediumDifficulty)) {
-          if (roundNum != 1) {
+          if (roundNum == 2) {
             ((MediumDifficulty) aiStrategy).setStrategy(new AvoidLast());
+          }
+          if (roundNum != 1) {
             ((MediumDifficulty) aiStrategy).setPastColour(userPastColour);
           }
           aiStrategy.printInfo();
