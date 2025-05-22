@@ -1,13 +1,33 @@
 package nz.ac.auckland.se281.engine;
 
+import nz.ac.auckland.se281.cli.MessageCli;
+import nz.ac.auckland.se281.model.Colour;
+
+// Utilises random and avoid last strategy
+
 public class MediumDifficulty implements AiStrategy {
-  public void selectColour() {}
+  String AiColour1;
+  String AiColourGuess;
 
-  public void printAiMove() {}
+  public void selectColour() {
+    Colour AiColour1Temp = Colour.getRandomColourForAi();
+    this.AiColour1 = AiColour1Temp.name();
 
-  public String getAiColours() {
-    return null;
+    Colour AiColourGuessTemp = Colour.getRandomColourForAi();
+    this.AiColourGuess = AiColourGuessTemp.name();
   }
 
-  public void printInfo() {}
+  public void printInfo() {
+    selectColour();
+    printAiMove();
+  }
+
+  public String getAiColours() {
+    String AiColours = AiColour1 + " " + AiColourGuess;
+    return AiColours;
+  }
+
+  public void printAiMove() {
+    MessageCli.PRINT_INFO_MOVE.printMessage("HAL-9000", AiColour1, AiColourGuess);
+  }
 }

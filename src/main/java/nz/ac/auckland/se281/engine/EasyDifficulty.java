@@ -3,6 +3,8 @@ package nz.ac.auckland.se281.engine;
 import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.model.Colour;
 
+// Utilises random strategy
+
 public class EasyDifficulty implements AiStrategy {
   String AiColour1;
   String AiColourGuess;
