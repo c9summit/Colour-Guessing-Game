@@ -18,11 +18,15 @@ public class HardDifficulty implements AiStrategy {
     this.strategy = new Random();
   }
 
-  public Boolean whatStrategy(String strategy) {
-    if (strategy.equals("AvoidLast")) {
+  public Boolean whatStrategy(Strategies strategy) {
+    if (strategy instanceof AvoidLast) {
       return true;
     }
     return false;
+  }
+
+  public Strategies getStrategy() {
+    return this.strategy;
   }
 
   public void setPastColours(ArrayList<Colour> userPastColours) {

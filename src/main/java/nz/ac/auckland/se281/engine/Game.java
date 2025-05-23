@@ -85,16 +85,16 @@ public class Game {
             aiColours = aiStrategy.getAiColours();
             userPastColours.add(colourTemp1);
           } else {
-            if ((!aiPoint) && ((HardDifficulty) aiStrategy).whatStrategy("AvoidLast")) {
+            Strategies strategy = ((HardDifficulty) aiStrategy).getStrategy();
+            if ((!aiPoint) && ((HardDifficulty) aiStrategy).whatStrategy(strategy)) {
               ((HardDifficulty) aiStrategy).setStrategy(new LeastUsed());
               ((HardDifficulty) aiStrategy).setPastColours(userPastColours);
 
               aiStrategy.printInfo();
               aiColours = aiStrategy.getAiColours();
               userPastColours.add(colourTemp1);
-            } else if ((!aiPoint) && !(((HardDifficulty) aiStrategy).whatStrategy("AvoidLast"))) {
+            } else if ((!aiPoint) && !(((HardDifficulty) aiStrategy).whatStrategy(strategy))) {
               ((HardDifficulty) aiStrategy).setStrategy(new AvoidLast());
-              ((HardDifficulty) aiStrategy).setPastColours(userPastColours);
               ((HardDifficulty) aiStrategy)
                   .setPastColour(userPastColours.get(userPastColours.size() - 1));
 
