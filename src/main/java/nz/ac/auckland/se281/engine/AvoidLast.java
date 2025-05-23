@@ -13,13 +13,13 @@ public class AvoidLast implements Strategies {
   public String selectColour() {
 
     // Pick AI colour
-    Colour AiColour1Temp = Colour.getRandomColourForAi();
-    String AiColour1 = AiColour1Temp.name();
+    Colour aiColour1Temp = Colour.getRandomColourForAi();
+    String aiColour1 = aiColour1Temp.name();
 
     // Pick AI guess
-    Colour AiColourGuessTemp = Colour.getRandomColourExcluding(userPastColour);
-    String AiColourGuess = AiColourGuessTemp.name();
-    String AiColours = AiColour1 + " " + AiColourGuess;
-    return AiColours;
+    Colour aiColourGuessTemp = Colour.getRandomColourExcluding(userPastColour);
+    String aiColourGuess = aiColourGuessTemp.name();
+    String aiColours = aiColour1 + " " + aiColourGuess;
+    return aiColours;
   }
 }

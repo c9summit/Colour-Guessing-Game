@@ -5,12 +5,14 @@ import nz.ac.auckland.se281.model.Colour;
 public class Random implements Strategies {
   @Override
   public String selectColour() {
-    Colour AiColour1Temp = Colour.getRandomColourForAi();
-    String AiColour1 = AiColour1Temp.name();
+    // Get radom colour for AI
+    Colour aiColour1Temp = Colour.getRandomColourForAi();
+    String aiColour1 = aiColour1Temp.name();
 
-    Colour AiColourGuessTemp = Colour.getRandomColourForAi();
-    String AiColourGuess = AiColourGuessTemp.name();
-    String AiColours = AiColour1 + " " + AiColourGuess;
-    return AiColours;
+    // Get random AI colour guess
+    Colour aiColourGuessTemp = Colour.getRandomColourForAi();
+    String aiColourGuess = aiColourGuessTemp.name();
+    String aiColours = aiColour1 + " " + aiColourGuess;
+    return aiColours;
   }
 }

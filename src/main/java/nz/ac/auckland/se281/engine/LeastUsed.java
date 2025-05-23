@@ -13,8 +13,8 @@ public class LeastUsed implements Strategies {
   @Override
   public String selectColour() {
     // Select AI Colour
-    Colour AiColour1Temp = Colour.getRandomColourForAi();
-    String AiColour1 = AiColour1Temp.name();
+    Colour aiColour1Temp = Colour.getRandomColourForAi();
+    String aiColour1 = aiColour1Temp.name();
 
     // Select AIColourGuess
     int red = 0;
@@ -36,13 +36,13 @@ public class LeastUsed implements Strategies {
 
     // return based on number of instances
     if ((red <= green) && (red <= blue) && (red <= yellow)) {
-      return AiColour1 + " " + "RED";
+      return aiColour1 + " " + "RED";
     } else if ((green < red) && (green <= blue) && (green <= yellow)) {
-      return AiColour1 + " " + "GREEN";
+      return aiColour1 + " " + "GREEN";
     } else if ((blue < red) && (blue < green) && (blue <= yellow)) {
-      return AiColour1 + " " + "BLUE";
+      return aiColour1 + " " + "BLUE";
     } else if ((yellow < red) && (yellow < green) && (yellow < blue)) {
-      return AiColour1 + " " + "YELLOW";
+      return aiColour1 + " " + "YELLOW";
     }
 
     return null;
