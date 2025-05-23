@@ -7,10 +7,10 @@ import nz.ac.auckland.se281.cli.Utils;
 import nz.ac.auckland.se281.model.Colour;
 
 public class Game {
-  public static String aiName = "HAL-9000";
+  public final String aiName = "HAL-9000";
   private int numRounds;
   private String playerName;
-  private int roundNum = 1;
+  private int roundNum;
   private String difficulty;
   private AiStrategy aiStrategy;
   private Colour userPastColour;
@@ -33,6 +33,7 @@ public class Game {
     this.isGame = true;
     this.playerScore = 0;
     this.aiScore = 0;
+    this.roundNum = 1;
     MessageCli.WELCOME_PLAYER.printMessage(playerName);
   }
 
@@ -177,6 +178,7 @@ public class Game {
         if (roundNum == numRounds) {
           showStats();
           MessageCli.PRINT_END_GAME.printMessage();
+          isGame = false;
 
           // Check who has more points and declare winner
           if (playerScore > aiScore) {

@@ -52,16 +52,19 @@ public class HardDifficulty implements AiStrategy {
     this.AiColourGuess = inputColours[1];
   }
 
+  @Override
   public void printInfo() {
     getColours();
     printAiMove();
   }
 
+  @Override
   public String getAiColours() {
     String AiColours = AiColour1 + " " + AiColourGuess;
     return AiColours;
   }
 
+  @Override
   public void printAiMove() {
     MessageCli.PRINT_INFO_MOVE.printMessage("HAL-9000", AiColour1, AiColourGuess);
   }

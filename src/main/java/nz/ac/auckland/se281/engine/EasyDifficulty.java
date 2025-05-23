@@ -14,6 +14,7 @@ public class EasyDifficulty implements AiStrategy {
     this.randomStrategy = new Random();
   }
 
+  @Override
   public void printInfo() {
     String AiColoursTemp = randomStrategy.selectColour();
     String[] inputColours = AiColoursTemp.split(" ");
@@ -22,11 +23,13 @@ public class EasyDifficulty implements AiStrategy {
     printAiMove();
   }
 
+  @Override
   public String getAiColours() {
     String AiColours = AiColour1 + " " + AiColourGuess;
     return AiColours;
   }
 
+  @Override
   public void printAiMove() {
     MessageCli.PRINT_INFO_MOVE.printMessage("HAL-9000", AiColour1, AiColourGuess);
   }
