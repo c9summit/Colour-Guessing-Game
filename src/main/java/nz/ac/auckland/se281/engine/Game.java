@@ -31,6 +31,8 @@ public class Game {
     this.aiStrategy = AiFactory.createAi(this.difficulty);
     this.userPastColours = new ArrayList<>();
     this.isGame = true;
+    this.playerScore = 0;
+    this.aiScore = 0;
     MessageCli.WELCOME_PLAYER.printMessage(playerName);
   }
 
