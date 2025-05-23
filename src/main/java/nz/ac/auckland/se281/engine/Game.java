@@ -171,6 +171,21 @@ public class Game {
           aiPoint = false;
         }
 
+        // Check if no more rounds left and display stats
+        if (roundNum == numRounds) {
+          showStats();
+          MessageCli.PRINT_END_GAME.printMessage();
+
+          // Check who has more points and declare winner
+          if (playerScore > aiScore) {
+            MessageCli.PRINT_WINNER_GAME.printMessage(playerName);
+          } else if (playerScore == aiScore) {
+            MessageCli.PRINT_TIE_GAME.printMessage();
+          } else {
+            MessageCli.PRINT_WINNER_GAME.printMessage(aiName);
+          }
+        }
+
         // increment round number
         roundNum++;
         break;
