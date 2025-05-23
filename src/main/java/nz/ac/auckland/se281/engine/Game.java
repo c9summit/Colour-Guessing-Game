@@ -17,6 +17,8 @@ public class Game {
   private ArrayList<Colour> userPastColours;
   private Boolean aiPoint = false;
   private Boolean isGame = false;
+  private int playerScore;
+  private int aiScore;
 
   public Game() {}
 
@@ -147,6 +149,7 @@ public class Game {
           if (colourPlayerGuess.equals(powerColour)) {
             playerPoints = playerPoints + 2;
           }
+          playerScore = playerScore + playerPoints;
         }
 
         if (aiColourGuess.equals(colourPlayer)) {
@@ -154,6 +157,7 @@ public class Game {
           if (aiColourGuess.equals(powerColour)) {
             aiPoints = aiPoints + 2;
           }
+          aiScore = aiScore + aiPoints;
         }
 
         // Print score
@@ -174,5 +178,13 @@ public class Game {
     }
   }
 
-  public void showStats() {}
+  public void showStats() {
+    // Check if new game has been created
+    if (!(isGame)) {
+      MessageCli.GAME_NOT_STARTED.printMessage();
+      return;
+    }
+    MessageCli.PRINT_PLAYER_POINTS.printMessage(playerName, playerScore);
+    MessageCli.PRINT_PLAYER_POINTS.printMessage(aiName, aiScore);
+  }
 }
