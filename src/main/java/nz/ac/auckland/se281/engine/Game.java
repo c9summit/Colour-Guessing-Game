@@ -16,6 +16,7 @@ public class Game {
   private Colour userPastColour;
   private ArrayList<Colour> userPastColours;
   private Boolean aiPoint = false;
+  private Boolean isGame = false;
 
   public Game() {}
 
@@ -27,10 +28,16 @@ public class Game {
     this.difficulty = difficulty.name();
     this.aiStrategy = AiFactory.createAi(this.difficulty);
     this.userPastColours = new ArrayList<>();
+    this.isGame = true;
     MessageCli.WELCOME_PLAYER.printMessage(playerName);
   }
 
   public void play() {
+    // Check if new game has been created
+    if (!(isGame)) {
+      MessageCli.GAME_NOT_STARTED.printMessage();
+      return;
+    }
     // Track rounds of game
     MessageCli.START_ROUND.printMessage(roundNum, numRounds);
     // Add limit to roundNum
