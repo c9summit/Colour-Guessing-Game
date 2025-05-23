@@ -102,6 +102,8 @@ public class Game {
               aiColours = aiStrategy.getAiColours();
               userPastColours.add(colourTemp1);
             } else {
+              ((HardDifficulty) aiStrategy)
+                  .setPastColour(userPastColours.get(userPastColours.size() - 1));
               aiStrategy.printInfo();
               aiColours = aiStrategy.getAiColours();
               userPastColours.add(colourTemp1);
